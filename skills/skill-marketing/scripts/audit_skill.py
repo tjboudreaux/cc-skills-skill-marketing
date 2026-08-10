@@ -286,7 +286,11 @@ def audit_repo(repo_path: Path, check_remote: bool = False):
         })
     else:
         rm_text = readme.read_text(encoding="utf-8")
-        if "npx skills add" not in rm_text and "/plugin marketplace add" not in rm_text:
+        has_skills_install = re.search(
+            r"\bnpx(?:\s+-y)?\s+skills(?:@[^\s`]+)?\s+add\b",
+            rm_text,
+        )
+        if has_skills_install is None and "/plugin marketplace add" not in rm_text:
             findings.append({
                 "id": "readme_install",
                 "severity": "warn",
@@ -330,14 +334,14 @@ def audit_repo(repo_path: Path, check_remote: bool = False):
             )
             if res.returncode == 0:
                 remote_data = json.loads(res.stdout)
-                vis = remote_data.get("visibility", "").lower()
+                vis = str(remote_data.get("visibility") or "").lower()
                 if vis != "public":
                     findings.append({
                         "id": "remote_visibility",
                         "severity": "block",
                         "message": f"GitHub repository visibility is '{vis}' (must be 'PUBLIC' for marketplace scrapers)."
                     })
-                topics = [t.get("name", "") for t in remote_data.get("repositoryTopics", [])]
+                topics = [t.get("name", "") for t in (remote_data.get("repositoryTopics") or [])]
                 if len(topics) < 3:
                     findings.append({
                         "id": "remote_topics",

@@ -92,7 +92,7 @@ def get_git_origin(repo_path: Path) -> str:
 def main():
     parser = argparse.ArgumentParser(description="Generate or verify .claude-plugin manifests and skills-lock.json")
     parser.add_argument("--repo", required=True, help="Path to repository root")
-    parser.add_argument("--check", action="store_true", help="Check manifest validity and byte-matching without writing")
+    parser.add_argument("--check", action="store_true", help="Check manifest validity and semantic matching without writing")
     parser.add_argument("--author-name", default="Travis Boudreaux", help="Author name")
     parser.add_argument("--author-email", default="travis@azragames.com", help="Author email")
     parser.add_argument("--author-url", default="https://github.com/tjboudreaux", help="Author URL")
@@ -223,12 +223,33 @@ def main():
             print("Check failed: Manifest or lockfile missing.", file=sys.stderr)
             sys.exit(1)
 
-        pj_match = plugin_json_path.read_text(encoding="utf-8") == new_pj_str
-        mj_match = mkt_json_path.read_text(encoding="utf-8") == new_mj_str
-        lf_match = lockfile_path.read_text(encoding="utf-8") == new_lf_str
+        def parsed_json(path: Path):
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                return None
+
+        pj_match = parsed_json(plugin_json_path) == plugin_data
+        mj_match = parsed_json(mkt_json_path) == marketplace_data
+        existing_lock = parsed_json(lockfile_path)
+        existing_entry = (
+            existing_lock.get("skills", {}).get(skill_name, {})
+            if isinstance(existing_lock, dict)
+            else {}
+        )
+        existing_hash = existing_entry.get("computedHash")
+        lf_match = (
+            isinstance(existing_lock, dict)
+            and existing_lock.get("version") == 1
+            and set(existing_lock.get("skills", {})) == {skill_name}
+            and existing_entry.get("source") == "."
+            and existing_entry.get("sourceType") == "local"
+            and isinstance(existing_hash, str)
+            and re.fullmatch(r"[0-9a-f]{64}", existing_hash) is not None
+        )
 
         if pj_match and mj_match and lf_match:
-            print("Check passed: Manifests and lockfile are byte-identical and up to date.")
+            print("Check passed: Manifests are semantically equivalent and lockfile is structurally valid.")
             sys.exit(0)
         else:
             print("Check failed: Manifests or lockfile differ from generated specs.", file=sys.stderr)

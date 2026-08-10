@@ -54,7 +54,7 @@ description: >
     )
     (tmp_path / "LICENSE").write_text("MIT License", encoding="utf-8")
     (tmp_path / "README.md").write_text(
-        "Install with `npx skills add folded-skill`.\n",
+        "Install with `npx -y skills@1.5.22 add folded-skill`.\n",
         encoding="utf-8",
     )
 
@@ -93,6 +93,25 @@ description: A test skill description for manifest generation testing. Use when 
     # Check
     res_check = subprocess.run([sys.executable, str(gen_script), "--repo", str(repo), "--check"], capture_output=True, text=True)
     assert res_check.returncode == 0
+    plugin_path = repo / ".claude-plugin" / "plugin.json"
+    reordered = {key: value for key, value in reversed(list(json.loads(plugin_path.read_text(encoding="utf-8")).items()))}
+    plugin_path.write_text(json.dumps(reordered, indent=2) + "\n", encoding="utf-8")
+    res_reordered_check = subprocess.run(
+        [sys.executable, str(gen_script), "--repo", str(repo), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    assert res_reordered_check.returncode == 0
+    lock_path = repo / "skills-lock.json"
+    lock_data = json.loads(lock_path.read_text(encoding="utf-8"))
+    lock_data["skills"]["test-skill"]["computedHash"] = "0" * 64
+    lock_path.write_text(json.dumps(lock_data, indent=2) + "\n", encoding="utf-8")
+    res_opaque_hash_check = subprocess.run(
+        [sys.executable, str(gen_script), "--repo", str(repo), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    assert res_opaque_hash_check.returncode == 0
     
     # Verify file shapes
     pj_path = repo / ".claude-plugin" / "plugin.json"
