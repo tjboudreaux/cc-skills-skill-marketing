@@ -1,0 +1,33 @@
+[project]
+name = "skill-marketing-evals"
+version = "0.1.0"
+description = "Evaluation suite for the skill-marketing Agent Skill"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "deepeval==4.1.5",
+    "anthropic==0.120.2",
+    "openai==2.53.0",
+    "pytest==9.1.1",
+    "PyYAML==6.0.3",
+    "pydantic==2.13.4",
+    "skills-ref @ git+https://github.com/agentskills/agentskills.git@217be548739f21d6008915c29aefe320ea1a90af#subdirectory=skills-ref",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["evals/tests"]
+markers = [
+    "unit: offline deterministic tests",
+    "compatibility: portable package and installer contract tests",
+    "live: provider-backed DeepEval tests",
+]

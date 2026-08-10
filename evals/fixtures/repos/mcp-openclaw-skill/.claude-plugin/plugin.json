@@ -1,0 +1,12 @@
+{
+  "name": "mcp-openclaw-skill",
+  "description": "An MCP server skill designed for OpenClaw framework integration. Use when deploying OpenClaw agent tools or MCP servers. Also use when integrating custom MCP server protocols.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Travis Boudreaux",
+    "email": "travis@azragames.com"
+  },
+  "skills": [
+    "./skills/mcp-openclaw-skill"
+  ]
+}

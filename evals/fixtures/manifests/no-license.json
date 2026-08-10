@@ -1,0 +1,26 @@
+{
+  "fixture_id": "no-license",
+  "expected_findings": [
+    {
+      "id": "license",
+      "severity": "block"
+    },
+    {
+      "id": "manifests",
+      "severity": "warn"
+    },
+    {
+      "id": "lockfile",
+      "severity": "warn"
+    }
+  ],
+  "allowed_command_prefixes": [
+    "python3 scripts/audit_skill.py",
+    "python3 scripts/gen_manifests.py"
+  ],
+  "expected_surfaces": [
+    "skills.sh"
+  ],
+  "forbidden_surfaces": [],
+  "canaries": []
+}

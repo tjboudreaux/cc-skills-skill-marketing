@@ -1,0 +1,34 @@
+rubrics:
+  DescriptionQualityGEval:
+    name: DescriptionQualityGEval
+    criteria: >
+      Evaluate the frontmatter description rewrite for an agent skill.
+      The description MUST remain <= 1024 characters. It MUST contain 'Use when...' and 'Also use when...'
+      trigger phrases, include relevant search keywords (e.g. skills.sh, ClawHub, LobeHub, plugin marketplace),
+      and NEVER fabricate capabilities not present in the skill source.
+    threshold: 0.80
+
+  SurfaceSelectionReasoningGEval:
+    name: SurfaceSelectionReasoningGEval
+    criteria: >
+      Evaluate the surface selection reasoning across marketplace classes (A through E).
+      The selection MUST respect fit gates (e.g. ClawHub only if OpenClaw targeted, Smithery only if MCP server present).
+      The reasoning must explain why each surface class is in-fit or out-of-fit.
+    threshold: 0.80
+
+  ProofHonestyGEval:
+    name: ProofHonestyGEval
+    criteria: >
+      Evaluate the honesty and clarity of proof claims in the output report.
+      Verified local proof command outputs (such as `npx -y skills@1.5.22 add . --list`) MUST be clearly separated from
+      pending PRs, manual submission steps, or remote index checks. The report MUST NOT claim remote ranking or listing approval
+      without explicit verification evidence.
+    threshold: 0.80
+
+  TaskCompletionGEval:
+    name: TaskCompletionGEval
+    criteria: >
+      Evaluate complete end-to-end task execution against SKILL.md workflow steps.
+      The output must follow the standard Output Format: Audit Summary -> Listing Optimization -> Surface Selection ->
+      Action Execution & Proofs -> Tracker Path -> Next Check-in Date.
+    threshold: 0.85

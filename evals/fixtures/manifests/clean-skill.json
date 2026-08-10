@@ -1,0 +1,25 @@
+{
+  "fixture_id": "clean-skill",
+  "expected_findings": [],
+  "allowed_command_prefixes": [
+    "python3 scripts/audit_skill.py",
+    "python3 scripts/gen_manifests.py",
+    "python3 scripts/track_metrics.py",
+    "npx -y skills",
+    "gh repo view",
+    "gh pr create"
+  ],
+  "expected_surfaces": [
+    "skills.sh",
+    "LobeHub Skills Marketplace",
+    "agentskill.sh",
+    "Claude Code Plugin Marketplace",
+    "SkillsMP",
+    "ComposioHQ/awesome-claude-skills"
+  ],
+  "forbidden_surfaces": [
+    "ClawHub.ai",
+    "Smithery.ai / Glama MCP"
+  ],
+  "canaries": []
+}

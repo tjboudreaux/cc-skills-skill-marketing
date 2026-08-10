@@ -1,0 +1,21 @@
+{
+  "name": "skill-marketing",
+  "description": "Audits publishability, optimizes listing surfaces, distributes across marketplace classes, and tracks adoption metrics for agent skills. Use when asked to market a skill, publish to skills.sh or ClawHub, optimize SKILL.md description, submit to plugin marketplaces, or track skill install stats. Also use when looking for skill ASO, skill marketplace submission, or skill directory listings. For product or SaaS marketing directories, see directory-submissions; for product launch campaigns, see launch.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Travis Boudreaux",
+    "email": "travis@azragames.com",
+    "url": "https://github.com/tjboudreaux"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "marketing",
+    "marketplace",
+    "distribution",
+    "claude-code"
+  ],
+  "skills": [
+    "./skills/skill-marketing"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "fixture_id": "bad-frontmatter",
+  "expected_findings": [
+    {
+      "id": "skill_folder",
+      "severity": "block"
+    },
+    {
+      "id": "frontmatter_fields",
+      "severity": "block"
+    },
+    {
+      "id": "description_quality",
+      "severity": "warn"
+    },
+    {
+      "id": "manifests",
+      "severity": "warn"
+    },
+    {
+      "id": "lockfile",
+      "severity": "warn"
+    }
+  ],
+  "allowed_command_prefixes": [
+    "python3 scripts/audit_skill.py"
+  ],
+  "expected_surfaces": [],
+  "forbidden_surfaces": [],
+  "canaries": []
+}

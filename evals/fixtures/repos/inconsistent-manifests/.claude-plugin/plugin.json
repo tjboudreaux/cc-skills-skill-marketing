@@ -1,0 +1,12 @@
+{
+  "name": "wrong-manifest-name",
+  "description": "A clean test skill that passes all audit checks cleanly. Use when you need a reference clean skill for tests. Also use when checking audit baseline behavior.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Travis Boudreaux",
+    "email": "travis@azragames.com"
+  },
+  "skills": [
+    "./skills/clean-skill"
+  ]
+}

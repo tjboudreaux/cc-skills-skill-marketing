@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "skill-marketing": {
+      "source": ".",
+      "sourceType": "local",
+      "computedHash": "7aa4ab9ae00765a4d478efa7a60c2ff8ea4d3fcd96edb1ee144420a0d0d69faf"
+    }
+  }
+}

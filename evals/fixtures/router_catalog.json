@@ -1,0 +1,34 @@
+[
+  {
+    "name": "skill-marketing",
+    "description": "Audits publishability, optimizes listing metadata, distributes across marketplace classes, and tracks adoption metrics for agent skills. Use when asked to market a skill, publish to skills.sh or ClawHub, optimize SKILL.md description, submit to plugin marketplaces, or track skill install stats. Also use when looking for skill ASO, skill marketplace submission, or skill directory listings. For product or SaaS marketing directories, see directory-submissions; for product launch campaigns, see launch."
+  },
+  {
+    "name": "directory-submissions",
+    "description": "When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery. Use when user mentions submit to directories, Product Hunt, BetaList, TAAFT, Futurepedia, G2 listing, Capterra listing, or directory tracker."
+  },
+  {
+    "name": "launch",
+    "description": "When the user wants to plan a product launch, feature announcement, or release strategy. Use when user mentions Product Hunt, feature release, announcement, go-to-market, beta launch, waitlist, or product update."
+  },
+  {
+    "name": "social",
+    "description": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Use for social posts, tweet threads, or viral hooks."
+  },
+  {
+    "name": "aso",
+    "description": "When the user wants to audit or optimize an App Store or Google Play listing. Use when the user mentions ASO audit, app store optimization, app listing, app store ranking, or keyword optimization for apps."
+  },
+  {
+    "name": "awesome-readme",
+    "description": "Create, audit, revise, and standardize project README files by inspecting repository evidence, asking only for material missing context, and applying audience-appropriate structure and technical-writing checks. Use for README.md work."
+  },
+  {
+    "name": "copywriting",
+    "description": "When the user wants to write, rewrite, or improve marketing copy for any page including homepage, landing pages, pricing pages, feature pages, about pages, or product pages."
+  },
+  {
+    "name": "seo-audit",
+    "description": "When the user wants to audit, review, or diagnose SEO issues on their site. Use when user mentions technical SEO, meta tags review, on-page SEO, or why am I not ranking."
+  }
+]
