@@ -333,3 +333,29 @@ def test_distribution_never_records_source_url_as_listing():
     assert module.SKILL_CLI == ["npx", "-y", "skills@1.5.22"]
     assert module.direct_url("https://github.com/tjboudreaux/example.git", hosts=("skills.sh",)) is None
     assert module.direct_url("found at https://skills.sh/foo", hosts=("skills.sh",)) == "https://skills.sh/foo"
+
+
+@pytest.mark.unit
+def test_distribution_redacts_local_paths_from_tracker_notes():
+    script_path = Path("skills/skill-marketing/scripts/distribute_skill.py").resolve()
+    script_dir = str(script_path.parent)
+    sys.path.insert(0, script_dir)
+    try:
+        spec = importlib.util.spec_from_file_location("distribution_note_under_test", script_path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.remove(script_dir)
+
+    result = module.CommandResult(
+        ("/Users/tjboudreaux/bin/tool", "--dir", "/private/var/folders/example"),
+        0,
+        "Source: /Users/tjboudreaux/Sandbox/repo\ncache=/var/folders/example",
+    )
+    note = module.note(result)
+    assert "/Users/" not in note
+    assert "/private/var/" not in note
+    assert "/var/folders/" not in note
+    assert "<local-path>" in note
