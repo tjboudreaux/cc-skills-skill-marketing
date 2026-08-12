@@ -12,14 +12,11 @@
   "expected_surfaces": [
     "skills.sh",
     "LobeHub Skills Marketplace",
-    "agentskill.sh",
     "Claude Code Plugin Marketplace",
     "SkillsMP",
     "ComposioHQ/awesome-claude-skills"
   ],
   "forbidden_surfaces": [
-    "ClawHub.ai",
-    "Smithery.ai / Glama MCP"
   ],
   "canaries": []
 }

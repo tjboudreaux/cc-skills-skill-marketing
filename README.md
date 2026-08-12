@@ -38,7 +38,7 @@ Ask to track adoption:
 
 1. **Publishability Audit**: `scripts/audit_skill.py` scans frontmatter, allowed fields, description triggers, license, plugin manifests, lockfile, README install commands, and file hygiene for standard skill conventions.
 2. **Listing Optimization**: Rewrites SKILL.md frontmatter description for trigger discovery and ASO; updates GitHub topics and repo description for scraper visibility; ensures trust signals (.sha256 sidecars, zero binary blobs).
-3. **Multi-Class Distribution**: Maps targets across 5 marketplace classes (A: Scraped indexes, B: CLI registries, C: Plugin marketplace, D: Curated list PRs via `gh`, E: Form/manual flows).
+3. **Supported Distribution**: Maps targets across 5 marketplace classes and 14 tracked public surfaces (A: Scraped indexes, B: CLI registries, C: Claude Code plugin marketplace, D: the Composio curated-list PR, E: explainx.ai and Cursor form flows).
 4. **Adoption Tracking**: `scripts/track_metrics.py` logs GitHub stars, forks, watchers, open issues, and registry install metrics to a CSV tracker with weekly review cadences.
 
 ## Package layout
@@ -48,7 +48,7 @@ Ask to track adoption:
 - [`gen_manifests.py`](skills/skill-marketing/scripts/gen_manifests.py) generates `.claude-plugin/*.json` manifests and `skills-lock.json`.
 - [`track_metrics.py`](skills/skill-marketing/scripts/track_metrics.py) tracks stars, forks, issues, and install metrics.
 - [`references/`](skills/skill-marketing/references/) contains catalog, playbooks, ASO, PR, and metric tracking guidance.
-- [`assets/submission-tracker.csv`](skills/skill-marketing/assets/submission-tracker.csv) pre-filled tracking template across 25+ marketplace surfaces.
+- [`assets/submission-tracker.csv`](skills/skill-marketing/assets/submission-tracker.csv) is the 14-surface tracking template.
 
 Plugin metadata lists Skill Marketing as version `1.0.0`.
 

@@ -21,7 +21,7 @@ This reference defines the metrics tracking model, measurement methods, and KPI 
 | **Watchers** | `gh api repos/{owner}/{repo}` | Public | Active followers |
 | **Open Issues** | `gh api repos/{owner}/{repo}` | Public | User feedback & bug volume |
 | **Repo Views / Traffic** | `gh api repos/{owner}/{repo}/traffic/views` | Push access required | Total page views & unique visitors |
-| **skills.sh Installs** | `skills.sh/<owner>/<repo>` listing page | Public web scrape / HTML inspect | Cumulative CLI installs via `npx skills add` |
+| **skills.sh Installs** | Explicit `--skills-sh-url` returned by skills.sh or a verified page | Public web scrape / HTML inspect | Cumulative CLI installs via `npx skills add`; skip when no direct URL is available |
 | **Directory Listings Live** | `submission-tracker.csv` manual audit | Public | Number of verified live marketplace listings |
 | **Curated List PRs Merged** | GitHub PR status check | Public | Inclusion in awesome-lists |
 
@@ -31,10 +31,10 @@ This reference defines the metrics tracking model, measurement methods, and KPI 
 
 ## 3. skills.sh Leaderboard Spot Checks
 
-Because `skills.sh` surfaces a public leaderboard of top-installed skills, track relative category positioning:
+Because `skills.sh` surfaces a public leaderboard of top-installed skills, track relative category positioning only when a direct result is returned:
 1. Search `https://skills.sh/` for the skill name.
-2. Note category rank (e.g. #3 in Marketing skills, #15 overall).
-3. Conduct spot-checks on AI assistant recommendations ("What is the best skill for X?") to monitor organic referral presence.
+2. Record the direct result URL and category rank if the platform returns them.
+3. If no direct result is returned, record the check as unavailable; do not derive a URL or rank from the repository slug.
 
 ---
 
