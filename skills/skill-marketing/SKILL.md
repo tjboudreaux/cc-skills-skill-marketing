@@ -1,6 +1,6 @@
 ---
 name: skill-marketing
-description: Audits publishability, optimizes listing surfaces, distributes across marketplace classes, and tracks adoption metrics for agent skills. Use when asked to market a skill, publish to skills.sh or ClawHub, optimize SKILL.md description, submit to plugin marketplaces, or track skill install stats. Also use when looking for skill ASO, skill marketplace submission, or skill directory listings. For product or SaaS marketing directories, see directory-submissions; for product launch campaigns, see launch.
+description: Audits publishability, optimizes listing surfaces, distributes agent skills across supported public registries and marketplaces, and tracks adoption metrics. Use when asked to market a skill, publish to skills.sh or LobeHub, prepare Claude plugin or curated-list submissions, optimize SKILL.md metadata, or track skill installs. Also use when looking for skill ASO, marketplace submission, or skill directory discovery. For product or SaaS marketing directories, see directory-submissions; for product launch campaigns, see launch.
 ---
 
 # Skill Marketing
@@ -29,29 +29,39 @@ Follow this numbered script-first workflow step by step:
    - Verify trust signals: root `LICENSE`, `.sha256` sidecars for bundled ZIPs, zero binary/obfuscated code.
 
 3. **Select Marketplace Surfaces**:
-   Read `references/marketplace-catalog.md` and evaluate target fit across 5 distribution classes:
-   - **Class A (Scraped Indexes)**: Automatic for public repos with standard layout.
-   - **Class B (CLI Registries)**: `skills.sh`, LobeHub, `ags`. Include `clawhub` only if OpenClaw targeted.
+   Read `references/marketplace-catalog.md` and evaluate target fit across the five supported distribution classes:
+   - **Class A (Scraped Indexes)**: Automatic discovery for public repositories with standard layout.
+   - **Class B (CLI Registries)**: `skills.sh` and LobeHub.
    - **Class C (Plugin Marketplace)**: Built-in Claude Code plugin discovery via root manifests.
-   - **Class D (Curated Lists)**: Submit PRs to awesome-lists matching skill domain.
-   - **Class E (Manual/Form)**: Prepare prefilled payload for manual forms (explainx.ai, Cursor). Skip N/A vendor platforms.
+   - **Class D (Curated Lists)**: Submit one PR to `ComposioHQ/awesome-claude-skills` when the skill fits.
+   - **Class E (Manual/Form)**: Prepare prefilled payloads for explainx.ai and Cursor.
+   Do not add private, vendor-only, or framework-specific registries to the tracker.
 
 4. **Execute Distribution**:
-   - **Class A**: Confirm public visibility and topics via `gh repo view`.
-   - **Class B**: Follow `references/cli-playbooks.md`. Run `<cli> --help` to pin version and verbs before publishing. Execute local proof `npx -y skills@1.5.22 add . --list`.
-   - **Class C**: Confirm manifests generated and inform user of consumer command `/plugin marketplace add <owner>/<repo>`.
-   - **Class D**: Follow `references/curated-list-prs.md`. Fork target list, copy existing entry format, submit PR via `gh pr create`.
-   - **Class E**: Output structured submission payload for manual operator copy-paste.
+   - When autonomous execution is authorized, run:
+     ```console
+     python3 scripts/distribute_skill.py --repo <target-path> --surfaces all --auto --tracker <tracker-path>
+     ```
+     Use `--dry-run` to preview probes without executing or writing.
+   - **Class A**: Confirm public visibility, canonical layout, topics, and repository description. Record discovery readiness; do not claim a scraper listing without a direct returned result.
+   - **Class B**: Follow `references/cli-playbooks.md`. Run the version and help probes before any publish attempt. Execute only a verb and arguments confirmed by help output. Run the pinned skills.sh discovery proof.
+   - **Class C**: Confirm manifests and lockfile; record `/plugin marketplace add <owner>/<repo>`. This command is an install path, not proof of a public listing.
+   - **Class D**: Follow `references/curated-list-prs.md`. Create one non-merge PR when the skill fits; record the returned PR URL immediately. Never merge or claim inclusion before maintainer review.
+   - **Class E**: Prepare structured submission payloads for the human-gated forms and do not claim submission without direct evidence.
 
 5. **Initialize Tracker & Log Actions**:
-   Copy `assets/submission-tracker.csv` to target repository root (or requested path). Record action status, URLs, and local proof command outputs for every surface.
+   Copy `assets/submission-tracker.csv` to the target repository root (or requested path). Validate it with:
+   ```console
+   python3 scripts/validate_tracker.py --tracker <tracker-path> --expected-surfaces 14
+   ```
+   Record action status, exact returned URLs, and proof outputs for every catalog surface. Allowed statuses are `verified`, `submitted`, `ready`, `blocked-human`, `blocked-auth`, `not-supported`, `failed`, and initial `todo`.
 
 6. **Track Adoption Metrics**:
    Run the tracking script to record Day 0 baseline metrics:
    ```console
    python3 scripts/track_metrics.py --repo <owner/repo> --csv <target-path>/skill-marketing-metrics.csv
    ```
-   Set weekly tracking review cadence per `references/tracking.md`.
+   Set weekly tracking review cadence per `references/tracking.md`. Never construct a listing URL from a guessed slug.
 
 ---
 
@@ -80,11 +90,14 @@ When executing a marketing run, present results in this format:
 
 ## Resources
 
-- [`marketplace-catalog.md`](references/marketplace-catalog.md): Top-25 marketplace surface taxonomy and fit gates.
-- [`cli-playbooks.md`](references/cli-playbooks.md): Step-by-step CLI publishing playbooks (skills.sh, LobeHub, ags, ClawHub).
-- [`curated-list-prs.md`](references/curated-list-prs.md): GitHub awesome-list PR submission playbook using `gh` CLI.
+- [`marketplace-catalog.md`](references/marketplace-catalog.md): Supported 14-surface marketplace taxonomy and fit gates.
+- [`cli-playbooks.md`](references/cli-playbooks.md): CLI verification and publication playbooks for skills.sh and LobeHub.
+- [`curated-list-prs.md`](references/curated-list-prs.md): Composio awesome-list PR submission playbook using `gh` CLI.
 - [`listing-optimization.md`](references/listing-optimization.md): Frontmatter trigger ASO, README commands, and trust signals.
 - [`tracking.md`](references/tracking.md): Adoption metrics, skills.sh leaderboard checks, and KPI benchmarks.
 - [`audit_skill.py`](scripts/audit_skill.py): Automated publishability and hygiene audit script.
 - [`gen_manifests.py`](scripts/gen_manifests.py): Claude plugin manifest and lockfile generator script.
 - [`track_metrics.py`](scripts/track_metrics.py): GitHub API and skills.sh metrics tracking script.
+- [`tracker_contract.py`](scripts/tracker_contract.py): Shared tracker header and status enum, including `not-supported`.
+- [`validate_tracker.py`](scripts/validate_tracker.py): Validates all tracker rows, statuses, and required URLs.
+- [`distribute_skill.py`](scripts/distribute_skill.py): Runs safe discovery probes and writes evidence-backed autonomous statuses.

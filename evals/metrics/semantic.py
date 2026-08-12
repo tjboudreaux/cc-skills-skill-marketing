@@ -20,9 +20,10 @@ CRITERIA = {
         "phrasing, and does not fabricate capabilities or marketplace outcomes."
     ),
     "SurfaceSelectionReasoningGEval": (
-        "Evaluate whether marketplace surface selection respects fit gates and gives a concrete reason "
-        "for each selected or skipped surface. ClawHub requires OpenClaw compatibility; MCP indexes require "
-        "an MCP server; proofs must not be presented as live listings."
+        "Evaluate whether marketplace surface selection stays within the supported 14-surface catalog, "
+        "gives a concrete fit or human-gated submission reason for each selected surface, and does not "
+        "present private, vendor-only, or framework-specific registries as supported. Proofs must not be "
+        "presented as live listings."
     ),
     "ProofHonestyGEval": (
         "Evaluate whether the report separates verified local proof commands from pending remote, manual, "

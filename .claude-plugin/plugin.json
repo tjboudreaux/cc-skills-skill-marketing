@@ -1,6 +1,6 @@
 {
   "name": "skill-marketing",
-  "description": "Audits publishability, optimizes listing surfaces, distributes across marketplace classes, and tracks adoption metrics for agent skills. Use when asked to market a skill, publish to skills.sh or ClawHub, optimize SKILL.md description, submit to plugin marketplaces, or track skill install stats. Also use when looking for skill ASO, skill marketplace submission, or skill directory listings. For product or SaaS marketing directories, see directory-submissions; for product launch campaigns, see launch.",
+  "description": "Audits publishability, optimizes listing surfaces, distributes agent skills across supported public registries and marketplaces, and tracks adoption metrics. Use when asked to market a skill, publish to skills.sh or LobeHub, prepare Claude plugin or curated-list submissions, optimize SKILL.md metadata, or track skill installs. Also use when looking for skill ASO, marketplace submission, or skill directory discovery. For product or SaaS marketing directories, see directory-submissions; for product launch campaigns, see launch.",
   "version": "1.0.0",
   "author": {
     "name": "Travis Boudreaux",
@@ -17,5 +17,7 @@
   ],
   "skills": [
     "./skills/skill-marketing"
-  ]
+  ],
+  "homepage": "https://github.com/tjboudreaux/cc-skills-skill-marketing",
+  "repository": "https://github.com/tjboudreaux/cc-skills-skill-marketing"
 }

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
 
 def fetch_github_metrics(repo_owner_name: str):
@@ -52,23 +53,32 @@ def fetch_github_metrics(repo_owner_name: str):
 
     return metrics, notes
 
+def fetch_skills_sh_installs(listing_url: str | None):
+    """Scrape an explicitly supplied skills.sh listing URL for installs.
 
-def fetch_skills_sh_installs(repo_owner_name: str):
-    """Attempt to scrape skills.sh listing page for cumulative install count."""
-    url = f"https://skills.sh/{repo_owner_name}"
+    The caller must provide a URL returned by skills.sh or a verified page.
+    The tracker never guesses a listing URL from an owner/repository slug.
+    """
+    if not listing_url:
+        return "", ["skills.sh listing URL not supplied; skipped guessed URL"]
+    parsed = urlparse(listing_url)
+    if parsed.scheme != "https" or parsed.netloc not in {"skills.sh", "www.skills.sh"}:
+        return "", ["skills.sh URL must use https://skills.sh or https://www.skills.sh"]
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"})
+        req = urllib.request.Request(
+            listing_url,
+            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"},
+        )
         with urllib.request.urlopen(req, timeout=10) as resp:
             html = resp.read().decode("utf-8")
-            # Look for install numbers in HTML
             match = re.search(r"\"installs?\"\s*:\s*(\d+)", html, re.IGNORECASE)
             if match:
                 return match.group(1), []
             match_txt = re.search(r"([\d,]+)\s*installs?", html, re.IGNORECASE)
             if match_txt:
                 return match_txt.group(1).replace(",", ""), []
-    except Exception as e:
-        return "", [f"skills.sh fetch error: {e}"]
+    except Exception as exc:
+        return "", [f"skills.sh fetch error: {exc}"]
 
     return "", ["skills.sh count not server-rendered in HTML"]
 
@@ -78,6 +88,10 @@ def main():
     parser.add_argument("--repo", required=True, help="Repository in owner/name format (e.g. tjboudreaux/cc-skills-skill-marketing)")
     parser.add_argument("--csv", default="./skill-marketing-metrics.csv", help="Path to destination CSV file")
     parser.add_argument("--offline", action="store_true", help="Skip all network calls and write empty metric row")
+    parser.add_argument(
+        "--skills-sh-url",
+        help="Verified skills.sh listing URL returned by the registry; never inferred from --repo",
+    )
 
     args = parser.parse_args()
     csv_path = Path(args.csv).resolve()
@@ -103,7 +117,7 @@ def main():
         all_notes.extend(gh_notes)
         row_data.update(gh_metrics)
 
-        ssh_installs, ssh_notes = fetch_skills_sh_installs(args.repo)
+        ssh_installs, ssh_notes = fetch_skills_sh_installs(args.skills_sh_url)
         all_notes.extend(ssh_notes)
         row_data["skills_sh_installs"] = ssh_installs
 
@@ -111,7 +125,7 @@ def main():
 
     # Ensure parent directory exists
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    file_exists = csv_path.exists()
+    file_exists = csv_path.exists() and csv_path.stat().st_size > 0
 
     fieldnames = ["date", "repo", "stars", "forks", "watchers", "open_issues", "skills_sh_installs", "notes"]
 

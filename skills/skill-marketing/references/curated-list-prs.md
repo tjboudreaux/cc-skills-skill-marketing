@@ -1,79 +1,62 @@
-# Curated List PR Playbook (Class D Surfaces)
+# Curated List PR Playbook (Class D)
 
-This playbook details how to submit Pull Requests to curated awesome-lists on GitHub using `gh` CLI.
+The tracker currently supports one curated list with a documented public PR workflow: `ComposioHQ/awesome-claude-skills`.
 
----
+## Target List
 
-## Target Lists Taxonomy
-
-| List Repository | Focus / Criteria | Expected Format |
+| List repository | Focus / criteria | Expected format |
 |---|---|---|
-| `ComposioHQ/awesome-claude-skills` | Enterprise, SaaS, productivity, and dev skills for Claude | Markdown list entry with link, description, and install command |
-| `VoltAgent/awesome-openclaw-skills` | OpenClaw agent skills and tools | Categorized markdown table or bullet |
-| `dukelyuu/skills-marketplace` | Cross-IDE / multi-agent skills | Category section bullet with repo link |
+| `ComposioHQ/awesome-claude-skills` | Claude skills for enterprise, SaaS, productivity, and development | Match the nearest README entries: category, repository link, concise description, and install command |
 
----
+## Submission Workflow
 
-## 4-Step Submission Workflow
+### 1. Inspect the target repository
 
-### Step 1: Fork and Clone Repository
-Use `gh` to fork and clone the target repository:
 ```console
-gh repo fork <target-repo> --clone --default-branch-only
-cd <repo-name>
+gh repo view ComposioHQ/awesome-claude-skills --json url,visibility,defaultBranchRef
 ```
-*Example*:
+
+Confirm the repository is public and inspect the nearest three entries in the relevant `README.md` category. Copy their bullet, link, punctuation, and install-command conventions exactly; never invent list formatting.
+
+### 2. Prepare one branch and entry
+
 ```console
 gh repo fork ComposioHQ/awesome-claude-skills --clone --default-branch-only
 cd awesome-claude-skills
+git checkout -b add-<skill-name>
 ```
 
-### Step 2: Extract Formatting Patterns
-Inspect the nearest 3 existing entries in the target file (usually `README.md`) to mirror formatting exactly:
-- Check bullet style (`- [` vs `* [`)
-- Check link style (`[Skill Name](url) - Description.`)
-- Check category placement (e.g. `## Marketing` vs `## Developer Tools`)
-- Check install code snippet inclusion
+Add one entry in the correct category. The description must match the target skill's `SKILL.md` frontmatter and the repository must be the canonical source. Do not add claims about ranking, approval, security review, or install counts.
 
-*Rule*: Never guess or invent entry formatting. Copy existing entry syntax verbatim.
+### 3. Create one non-merge PR
 
-### Step 3: Add Entry & Commit
-1. Edit `README.md` to insert the new entry in alphabetical order under the correct category.
-2. Ensure description matches the SKILL.md frontmatter description (or first sentence thereof).
-3. Commit change:
 ```console
-git checkout -b add-<skill-name>
 git add README.md
 git commit -m "feat: add <skill-name> to <category>"
 git push origin add-<skill-name>
-```
-
-### Step 4: Submit PR with `gh`
-Create Pull Request using `gh pr create`:
-```console
-gh pr create --repo <target-repo> \
+gh pr create --repo ComposioHQ/awesome-claude-skills \
   --title "feat: add <skill-name> to <category>" \
   --body "$(cat <<'EOF'
 ### Skill Submission
 
 - **Skill Name**: <Skill Name>
-- **Repository**: <Repo URL>
-- **Description**: <1-sentence description matching SKILL.md>
-- **Install Command**: `npx -y skills add <owner>/<repo>`
+- **Repository**: <canonical repository URL>
+- **Description**: <one sentence matching SKILL.md>
+- **Install Command**: `npx -y skills@1.5.22 add <owner>/<repo>`
 
 ### Verification
-- [x] SKILL.md complies with Agent Skills spec
-- [x] Frontmatter description matches repository purpose
-- [x] LICENSE is present in root repository
+- [x] SKILL.md follows the Agent Skills format
+- [x] Frontmatter description matches the repository purpose
+- [x] LICENSE is present at repository root
 EOF
 )"
 ```
 
----
+Record the exact PR URL returned by `gh pr create` immediately. A submitted PR is not maintainer acceptance; use `gh pr view <pr-url>` to record the current state.
 
-## Strict Rules for Curated List PRs
+## Rules
 
-1. **One PR Per List**: Submit exactly one PR per repository. Never batch multiple skills into a single PR.
-2. **Never Re-open Closed PRs**: If maintainers close or reject a PR, respect their decision. Update internal tracking notes with the reason.
-3. **Log PR URL**: Immediately record the submitted PR URL (e.g. `https://github.com/ComposioHQ/awesome-claude-skills/pull/123`) in `submission-tracker.csv`.
-4. **Description Fidelity**: Ensure the description in the PR and README matches the author's SKILL.md frontmatter. Never inflate capabilities.
+1. Submit exactly one PR for this list; never batch unrelated skills.
+2. Never reopen a closed or rejected PR. Record the maintainer outcome and stop.
+3. Keep the description faithful to `SKILL.md` and the repository README.
+4. Never record a guessed PR URL or claim inclusion until the target repository returns direct evidence.

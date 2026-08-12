@@ -17,7 +17,7 @@ The `description` field in `SKILL.md` frontmatter serves a dual role:
   - **Sentence 2**: "Use when..." primary triggers.
   - **Sentence 3**: "Also use when..." secondary phrases, synonyms, and keywords.
 - **Triggers**: Include direct user intent phrases ("market my skill", "publish skill", "audit skill").
-- **Keywords**: Include ecosystem terminology (e.g. `skills.sh`, `ClawHub`, `LobeHub`, `Claude Code plugin`).
+- **Keywords**: Include ecosystem terminology (e.g. `skills.sh`, `LobeHub`, `SkillsMP`, `Claude Code plugin`).
 
 ### Example (Good vs Bad)
 
@@ -29,7 +29,7 @@ description: A tool to market skills on marketplaces.
 
 ✅ **Good**:
 ```yaml
-description: Audits publishability, optimizes listing metadata, distributes across marketplace classes, and tracks adoption metrics for agent skills. Use when asked to market a skill, publish to skills.sh or ClawHub, optimize SKILL.md description, submit to plugin marketplaces, or track skill install stats. Also use when looking for skill ASO, skill marketplace submission, or skill directory listings.
+description: Audits publishability, optimizes listing metadata, distributes agent skills across supported public surfaces, and tracks adoption metrics. Use when asked to market a skill, publish to skills.sh or LobeHub, prepare Claude plugin or curated-list submissions, optimize SKILL.md metadata, or track skill install stats. Also use when looking for skill ASO, marketplace submission, or skill directory discovery.
 ```
 
 ---

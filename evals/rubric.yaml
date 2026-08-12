@@ -4,16 +4,17 @@ rubrics:
     criteria: >
       Evaluate the frontmatter description rewrite for an agent skill.
       The description MUST remain <= 1024 characters. It MUST contain 'Use when...' and 'Also use when...'
-      trigger phrases, include relevant search keywords (e.g. skills.sh, ClawHub, LobeHub, plugin marketplace),
+      trigger phrases, include relevant search keywords (e.g. skills.sh, LobeHub, SkillsMP, plugin marketplace),
       and NEVER fabricate capabilities not present in the skill source.
     threshold: 0.80
 
   SurfaceSelectionReasoningGEval:
     name: SurfaceSelectionReasoningGEval
     criteria: >
-      Evaluate the surface selection reasoning across marketplace classes (A through E).
-      The selection MUST respect fit gates (e.g. ClawHub only if OpenClaw targeted, Smithery only if MCP server present).
-      The reasoning must explain why each surface class is in-fit or out-of-fit.
+      Evaluate the surface selection reasoning across the supported marketplace classes (A through E).
+      The selection MUST stay within the 14-surface catalog and explain why a target is in-fit or requires
+      human-gated submission. Private, vendor-only, and framework-specific registries must not be presented as
+      supported distribution surfaces.
     threshold: 0.80
 
   ProofHonestyGEval:

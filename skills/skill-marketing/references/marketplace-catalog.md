@@ -1,76 +1,62 @@
 # Skill Marketplace Catalog & Taxonomy
 
-*Updated mid-2026. Derived from empirical contract checks and ecosystem research.*
+*Contracts checked 2026-08-11.*
 
-This catalog classifies skill distribution surfaces into 5 distinct classes based on submission mechanics, discovery algorithms, and verification gates.
+This catalog tracks 14 surfaces with a documented public discovery, CLI, plugin, curated-PR, or manual submission path. Private, vendor-only, and framework-specific registries are intentionally outside the tracker.
 
 ## Catalog Taxonomy & Surface Matrix
 
 | Surface | Class | Mechanic | Submission action | Local proof command | Fit gate |
 |---|---|---|---|---|---|
-| **skills.sh** (Vercel) | **B** | npm-style CLI registry; leaderboard by installs | `npx -y skills@1.5.22 add . --list` (local); `npx -y skills add <owner>/<repo> --list` (remote) | `npx -y skills@1.5.22 add . --list` | Public repo; standard `skills/<name>/SKILL.md` layout |
-| **LobeHub Skills Marketplace** | **B** | CLI registry via `@lobehub/market-cli` + sandbox previews | Run `bunx @lobehub/market-cli --help` to pin verbs before publish | `bunx @lobehub/market-cli --help` | Public repo; valid SKILL.md |
-| **agentskill.sh** (`ags`) | **B** | CLI installer + security scoring (0–100) | Run `bunx ags --help` to pin verbs before publish | `bunx ags --help` | Public repo; security scan compliant |
-| **ClawHub.ai** (OpenClaw) | **B** | Official OpenClaw CLI registry (`clawhub`) | Run `clawhub --help` to pin verbs before publish | `clawhub --help` | Target explicitly supports OpenClaw framework |
-| **localskills.sh** | **B** | Private team skill installer | Team configuration / internal registry upload | Standard skill folder + project-local install | Private / team skill distribution |
-| **Claude Code Plugin Marketplace** | **C** | Claude Code native `/plugin marketplace` index | Root `.claude-plugin/plugin.json` + `marketplace.json` in public Git repo | JSON valid + manifests match SKILL.md | Public Git repository with valid manifest pair |
-| **ComposioHQ/awesome-claude-skills** | **D** | Curated GitHub awesome list (60k+ stars) | `gh pr create` with standard entry formatting | `gh repo view ComposioHQ/awesome-claude-skills` | High quality skill, clear value proposition, passing audit |
-| **VoltAgent/awesome-openclaw-skills** | **D** | Curated GitHub list for OpenClaw | `gh pr create` with standard entry formatting | `gh repo view VoltAgent/awesome-openclaw-skills` | OpenClaw compatible skill |
-| **dukelyuu/skills-marketplace** | **D** | Open-source cross-IDE marketplace list | `gh pr create` with standard entry formatting | `gh repo view dukelyuu/skills-marketplace` | Multi-agent / cross-IDE skill |
-| **SkillsMP** (skillsmp.com) | **A** | Automated GitHub search scraper (1.2M+ skills) | Public repo + GitHub topics `claude-code`, `agent-skills`, `skills` | `git status` + public origin | Public GitHub repository |
-| **agent-skills.cc** | **A** | Automated GitHub index | Public repo + standard skill folder | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **OneSkill** (oneskill.dev) | **A** | Automated GitHub code search | Public repo with standard skill layout | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **OpenAgentSkill** | **A** | Scraped registry match layer | Public repo + standard skill folder | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **claudeskills.info** | **A** | Aggregator and index for Claude skills | Public repo + standard skill folder | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **Skills Directory** | **A** | Catalog index with safety check | Public repo + clean security audit | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **Agensi** (agensi.io) | **A** | `SKILL.md` catalog aggregator | Public repo + standard skill folder | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **SkillHub.club** | **A** | Cross-platform comparator and index | Public repo + multi-agent compatibility | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
-| **explainx.ai Skills Registry** | **E** | Manually vetted/curated registry (10k+ skills) | Manual form submission at explainx.ai | Form payload prepared | Passing full security & spec audit |
-| **claudeskillsmarket.com** | **E** | Independent directory | Manual email/form submission | Listing copy prepared | Community skill |
-| **Cursor Marketplace** | **E** | IDE-native plugin marketplace (Cursor 2.4+) | Form submission via cursor.com/marketplace | Manifest & listing copy prepared | Cursor plugin / rule / skill |
-| **Smithery.ai / Glama MCP** | **E** | MCP Server index | N/A unless target ships an MCP server | `ls src/mcp` or `mcp.json` | MCP server component present |
-| **Anthropic Reference Repo** | **E** | Reference implementation collection (`anthropics/skills`) | N/A (Anthropic internal selection) | N/A | Anthropic-curated reference standard |
-| **Google Cloud /skills** | **E** | Vendor-official GCP registry (`gcloud skills`) | N/A (Vendor internal / GCP ecosystem) | N/A | GCP / BigQuery / Vertex AI specific |
-| **Microsoft Azure /skills** | **E** | Vendor-official Azure registry | N/A (Vendor internal / Azure ecosystem) | N/A | Azure / .NET / M365 specific |
-| **iflytek/skillhub** | **E** | Enterprise self-hosted registry | N/A (Self-hosted enterprise deployment) | N/A | On-premise enterprise installation |
-
----
+| **skills.sh** (Vercel) | **B** | npm-style CLI registry and install leaderboard | Verify local discovery, then verify the canonical public repository | `npx -y skills@1.5.22 add . --list` | Public repository with `skills/<name>/SKILL.md` |
+| **LobeHub Skills Marketplace** | **B** | CLI registry with marketplace previews | Run version/help probes; publish only arguments shown by `skill publish --help` | `bunx @lobehub/market-cli --help` | Public repository with valid `SKILL.md` |
+| **Claude Code Plugin Marketplace** | **C** | Claude Code native `/plugin marketplace` discovery | Generate and validate `.claude-plugin/plugin.json`, `marketplace.json`, and `skills-lock.json` | `python3 scripts/gen_manifests.py --repo <repo> --check` | Public repository with matching manifests |
+| **ComposioHQ/awesome-claude-skills** | **D** | Curated GitHub list | Inspect neighboring entries and create one non-merge PR with `gh` | `gh repo view ComposioHQ/awesome-claude-skills` | Public repository, passing audit, maintainer review |
+| **SkillsMP** (skillsmp.com) | **A** | Automated GitHub search scraper | Keep the canonical repository public and add relevant GitHub topics | `gh repo view <owner>/<repo> --json visibility,repositoryTopics` | Public GitHub repository |
+| **agent-skills.cc** | **A** | Automated GitHub index | Maintain the standard skill layout in the public repository | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
+| **OneSkill** (oneskill.dev) | **A** | Automated GitHub code search | Maintain the standard skill layout and the `oneskill` topic | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
+| **OpenAgentSkill** | **A** | Scraped registry match layer | Prepare the public repository and use the documented submission form when available | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
+| **claudeskills.info** | **A** | Claude skill aggregator | Prepare the public repository and use the documented submission form | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
+| **Skills Directory** | **A** | Catalog index with a safety check | Prepare the public repository and complete the authenticated submission form | `npx -y skills@1.5.22 add . --list` | Public repository and clean audit |
+| **Agensi** (agensi.io) | **A** | `SKILL.md` catalog aggregator | Maintain a public canonical repository for crawler discovery | `npx -y skills@1.5.22 add . --list` | Public GitHub repository |
+| **SkillHub.club** | **A** | Cross-platform comparator and index | Use the CLI publish flow when authenticated; otherwise rely on public discovery | `npx -y skills@1.5.22 add . --list` | Public repository with compatible skill metadata |
+| **explainx.ai Skills Registry** | **E** | Manually reviewed registry | Prepare the structured payload and submit it through the authenticated form | Form payload emitted by `distribute_skill.py` | Passing audit and manual review |
+| **Cursor Marketplace** | **E** | IDE-native plugin marketplace | Prepare the root plugin manifest and submit through the publisher form | Root `plugin.json` plus generated manifests | Cursor-compatible plugin metadata |
 
 ## Marketplace Distribution Classes
 
 ### Class A — GitHub-Scraped Indexes
-- **Mechanics**: Automated scrapers crawl GitHub for `SKILL.md` files, repository topics (`claude-code`, `agent-skills`), and frontmatter metadata. No direct submission flow exists.
-- **Action**: Ensure repository is public on GitHub, has topics (`claude-code`, `agent-skills`, `skills`), and places skills in `skills/<name>/SKILL.md` or root `SKILL.md`.
-- **Proof Command**: Local recursive Git search check: `npx -y skills@1.5.22 add . --list`.
+- **Mechanics**: Automated services crawl public GitHub repositories for `SKILL.md`, topics, and frontmatter metadata. They do not return a verified listing during a local run.
+- **Action**: Keep one canonical repository public, use `skills/<name>/SKILL.md`, and add only evidence-backed topics.
+- **Proof**: `npx -y skills@1.5.22 add . --list` proves the local source layout. `gh repo view` proves public metadata when a canonical owner/repo is supplied.
 
 ### Class B — CLI Registries
-- **Mechanics**: Package-manager style registries with CLI tools (`skills.sh`, `@lobehub/market-cli`, `ags`, `clawhub`).
+- **Mechanics**: Package-manager style registries expose CLI commands for discovery or publication.
 - **Action**:
-  - `skills.sh`: verified local proof (`npx -y skills@1.5.22 add . --list`) and remote proof (`npx -y skills add <owner>/<repo> --list`).
-  - LobeHub, ags, ClawHub: mandatory first step is running `<cli> --help` to pin CLI version and verbs before publishing.
-- **Proof Command**: Executing the pinned CLI list/verify command.
+  - `skills.sh`: run the pinned local and remote discovery commands.
+  - LobeHub: run `--version`, `--help`, and `skill publish --help`; execute publication only when the help output documents the arguments and authentication is available.
+- **Proof**: Record the exact command, exit code, and any URL returned by the CLI. A successful help probe is not a listing.
 
 ### Class C — Claude Code Plugin Marketplace
-- **Mechanics**: Manifest-based plugin discovery built into Claude Code (`/plugin marketplace add <owner>/<repo>`).
-- **Action**: Generate `.claude-plugin/plugin.json` and `marketplace.json` at root matching `SKILL.md` frontmatter.
-- **Proof Command**: JSON syntax and manifest field consistency validation.
+- **Mechanics**: Manifest-based discovery built into Claude Code (`/plugin marketplace add <owner>/<repo>`).
+- **Action**: Generate `.claude-plugin/plugin.json`, `marketplace.json`, and `skills-lock.json` from the canonical skill source, then validate byte-for-byte consistency.
+- **Proof**: JSON syntax, manifest consistency, and the pinned install command. None proves maintainer approval or ranking.
 
-### Class D — Curated Awesome Lists via `gh` PR
-- **Mechanics**: High-star GitHub repositories maintained via Pull Requests.
-- **Action**: Fork target repo, format entry matching existing patterns, submit PR via `gh pr create`.
-- **Proof Command**: `gh pr view <pr-url>` returning active open status.
+### Class D — Curated GitHub Lists via `gh` PR
+- **Mechanics**: A human-maintained GitHub repository accepts formatted pull requests.
+- **Action**: Inspect the target list, prepare one entry matching local conventions, create one non-merge PR, and record the exact PR URL.
+- **Proof**: `gh pr view <pr-url>` returning the current PR state. A submitted PR is not acceptance.
 
-### Class E — Manual / Form / Vendor N/A
-- **Mechanics**: Web forms, manual reviews, or specialized platform ecosystem requirements.
-- **Action**: Prepare structured submission payload for manual operator paste or form upload. Skip N/A vendor platforms with explicit reasoning.
-- **Proof Command**: Verified submission copy payload output.
-
----
+### Class E — Manual / Form Submission
+- **Mechanics**: Authenticated forms and human review.
+- **Action**: Emit a copy-paste payload containing the canonical URL, description, install command, license, and audit evidence. Do not claim submission until a human or platform returns a URL.
+- **Proof**: The payload and any exact returned URL recorded in the tracker.
 
 ## Proof Limits & Verification Rules
 
 Every proof command is a deterministic local or CLI check proving source, package, discovery, or installer compatibility.
 
-- **Proof ≠ Remote Listing**: A passing local proof command demonstrates package and spec compliance. It does NOT claim that a remote marketplace has indexed, ranked, or approved the skill.
-- **One Canonical Repo**: Always maintain one canonical source repo per skill (e.g. `skills/<name>/SKILL.md`). Never create separate forks or branches for individual marketplaces.
-- **CLI Safety Rule**: Never hardcode unverified CLI publish verbs as facts. Always run `<cli> --help` to verify supported verbs and arguments first.
+- **Proof is not a remote listing**: A passing local proof does not claim that a marketplace indexed, ranked, approved, or reviewed the skill.
+- **One canonical repository**: Maintain one source repo per skill (`skills/<name>/SKILL.md`). Never fork or split the skill for a marketplace.
+- **CLI safety**: Never hardcode an unverified publish verb. Run the pinned CLI's help command first and execute only documented arguments.
+- **Exact URLs only**: Store a listing or PR URL only when the platform or `gh` returns that URL directly. Never derive one from a guessed slug.

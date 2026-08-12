@@ -57,5 +57,5 @@ def test_router_catalog_validity():
     assert "awesome-readme" in names
 
     assert hashlib.sha256(cat_path.read_bytes()).hexdigest() == (
-        "1d824ec84b12a72a778c151c9e49bd7ad18900435d09042f5b0b1d27c800c2f4"
+        "b06efd78cb31d806c102e38403bc85fab2e59ec4353c395ad61cf4d924d65f37"
     )
