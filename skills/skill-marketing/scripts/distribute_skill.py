@@ -96,9 +96,21 @@ def write_tracker(path: Path, rows: list[dict[str, str]]) -> None:
         writer.writerows(rows)
 
 
+def redact_local_paths(text: str) -> str:
+    """Remove workstation-specific paths before notes enter a public tracker."""
+    for pattern in (
+        r"/Users/[^ \t\r\n\"']+",
+        r"/private/var/[^ \t\r\n\"']+",
+        r"/var/folders/[^ \t\r\n\"']+",
+    ):
+        text = re.sub(pattern, "<local-path>", text)
+    return text
+
+
 def note(result: CommandResult) -> str:
-    text = result.output.strip() or "<empty>"
-    return f"command={' '.join(result.command)}; exit={result.returncode}; output:\n{text}"
+    text = redact_local_paths(result.output.strip() or "<empty>")
+    command = redact_local_paths(" ".join(result.command))
+    return f"command={command}; exit={result.returncode}; output:\n{text}"
 
 
 def direct_url(output: str, hosts: tuple[str, ...] = ()) -> str | None:
